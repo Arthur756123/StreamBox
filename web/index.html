@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a10">
+  <title>StreamBox</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <button id="appCloseButton" class="app-close-button" type="button" aria-label="StreamBox sluiten" title="Sluiten">×</button>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeBrand" aria-label="StreamBox startpagina"><span class="brand-mark">S</span><span>STREAM<span class="brand-light">BOX</span></span></button>
+      <nav class="main-nav" aria-label="Hoofdnavigatie">
+        <button class="nav-link active" data-view="home">Startpagina</button>
+        <button class="nav-link" data-view="series">Series</button>
+        <button class="nav-link" data-view="movies">Films</button>
+        <button class="nav-link" data-view="other-media">Andere media</button>
+        <button class="nav-link" data-view="favorites">Mijn lijst</button>
+      </nav>
+      <div class="top-actions">
+        <label class="search-wrap" aria-label="Zoeken"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Titels zoeken…" autocomplete="off"></label>
+        <button class="icon-btn" id="settingsButton" title="Instellingen" aria-label="Instellingen">⚙</button>
+        <div class="profile-dot" title="Lokale bibliotheek">S</div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content">
+      <section id="hero" class="hero"></section>
+      <section id="contentRows" class="content-rows"></section>
+      <section id="libraryEmpty" class="empty-state hidden">
+        <div class="empty-orbit"><span>▶</span></div>
+        <p class="eyebrow">JOUW PERSOONLIJKE VIDEOTHEEK</p>
+        <h1>Alles wat je graag kijkt.<br><span>Op één plek.</span></h1>
+        <p class="empty-copy">Koppel de map waarin je <b>Films</b>, <b>Series</b> en eventueel <b>Andere media</b> staan. StreamBox herkent je genres, makers, posters en video's automatisch.</p>
+        <button class="primary-btn" id="setupLibraryButton">＋ Bibliotheek kiezen</button>
+      </section>
+      <section id="listingView" class="listing-view hidden"></section>
+      <section id="detailView" class="detail-view hidden"></section>
+      <section id="searchView" class="search-view hidden"></section>
+    </main>
+
+    <footer class="app-footer"><span>STREAMBOX</span><span>Jouw films. Jouw series. Jouw media. Lokaal.</span><span id="libraryStatus">Lokale bibliotheek</span></footer>
+  </div>
+
+  <div id="startupSplash" class="startup-splash" role="status" aria-live="polite">
+    <div class="splash-orbit splash-orbit-one"></div><div class="splash-orbit splash-orbit-two"></div>
+    <div class="splash-content">
+      <div class="splash-logo"><span class="splash-mark">S</span><span>STREAM<span>BOX</span></span></div>
+      <div class="splash-spinner"></div>
+      <h1>Jouw entertainment.<br><span>Op één plek.</span></h1>
+      <p id="startupMessage">StreamBox wordt voorbereid…</p>
+      <div class="splash-progress-track"><div id="startupProgressBar" class="splash-progress-bar"></div></div>
+      <div class="splash-progress-meta"><span id="startupProgressLabel">Voorbereiden</span><strong id="startupProgressPercent">3%</strong></div>
+      <small>De eerste start kan iets langer duren wanneer je films en series op een HDD staan.</small>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-panel settings-panel-organized">
+      <div class="modal-heading"><div><p class="eyebrow">STREAMBOX SETTINGS</p><h2 id="settingsTitle">Settings</h2></div><button class="close-btn" data-close="settingsModal" aria-label="Close">×</button></div>
+      <div class="settings-toolbar">
+        <label class="settings-search"><span>⌕</span><input id="settingsSearch" type="search" placeholder="Search settings…" autocomplete="off"></label>
+        <nav class="settings-tabs" aria-label="Settings sections">
+          <button type="button" class="settings-tab active" data-settings-tab="general">General</button>
+          <button type="button" class="settings-tab" data-settings-tab="library">Library</button>
+          <button type="button" class="settings-tab" data-settings-tab="network">Network</button>
+          <button type="button" class="settings-tab" data-settings-tab="storage">Storage</button>
+          <button type="button" class="settings-tab" data-settings-tab="about">About</button>
+        </nav>
+      </div>
+      <div class="settings-content" id="settingsContent">
+        <section class="settings-section active" data-settings-section="general">
+          <div class="settings-section-heading"><h3>Appearance & playback</h3><p>Choose how StreamBox looks and starts playing your media.</p></div>
+          <div class="settings-card settings-preference-card">
+            <label for="languageSelect">App language</label><p>Applies to the desktop app and the browser portal.</p>
+            <select id="languageSelect" class="settings-select"><option value="en">English</option><option value="nl">Nederlands</option></select>
+          </div>
+          <div class="settings-card settings-preference-card">
+            <label for="defaultResolution">Default playback resolution</label><p>Used when a title has multiple local versions. Network streaming quality remains separately configurable.</p>
+            <select id="defaultResolution" class="settings-select"><option value="highest">Highest available</option><option value="auto">Automatic</option><option value="2160p">2160p / 4K</option><option value="1080p">1080p</option><option value="720p">720p</option><option value="480p">480p</option></select>
+          </div>
+          <div class="settings-card settings-toggle-card">
+            <div><strong>GPU-accelerated interface</strong><p>Use hardware acceleration for the StreamBox interface. A restart is required to apply changes.</p></div>
+            <label class="switch-label"><input id="gpuAcceleration" type="checkbox" checked><span class="switch"></span></label>
+          </div>
+          <div class="settings-actions"><button class="primary-btn" id="saveUiSettingsButton">Save preferences</button></div>
+          <p class="settings-note" id="gpuRestartNote">GPU acceleration changes take effect after restarting StreamBox.</p>
+        </section>
+
+        <section class="settings-section" data-settings-section="library">
+          <div class="settings-section-heading"><h3>Library</h3><p>Manage the local folders StreamBox scans for movies, series and other media.</p></div>
+          <p class="settings-description">Choose the parent folder containing <b>Movies</b>, <b>Series</b> and optionally <b>Other media</b>. Your watch history and preferences remain saved on this computer.</p>
+          <div class="folder-field"><span class="folder-icon">▰</span><div><small>CURRENT LOCATION</small><strong id="libraryPath">No folder selected</strong></div><button class="secondary-btn" id="changeFolderButton">Change</button></div>
+          <div class="settings-stats"><div><strong id="movieCount">0</strong><span>Movies</span></div><div><strong id="seriesCount">0</strong><span>Series</span></div><div><strong id="episodeCount">0</strong><span>Episodes</span></div><div><strong id="otherMediaCount">0</strong><span>Other media</span></div></div>
+          <div class="settings-actions"><button class="secondary-btn" id="rescanButton">↻ Rescan library</button></div>
+        </section>
+
+        <section class="settings-section" data-settings-section="network">
+          <div class="settings-section-heading"><h3>Network sharing</h3><p>Share media with other StreamBox devices or ordinary browsers on your private home network.</p></div>
+          <section class="cache-settings network-settings">
+            <div class="cache-heading"><div><h3>Share with StreamBox devices</h3><p>Discover other StreamBox installations on your private network. Shared catalogs, images and videos are accessible to devices on that network. There is no end-to-end encryption or device pairing.</p></div><label class="switch-label"><input id="mediaShareEnabled" type="checkbox"><span class="switch"></span></label></div>
+            <p class="network-safety-note">Only trusted private networks should be used. Windows may ask you to allow StreamBox on private networks.</p>
+            <div class="cache-options"><label for="streamQuality">Incoming stream quality</label><select id="streamQuality" class="network-quality-select"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+            <div class="network-peers"><strong>Devices on your network</strong><div id="networkPeers"><span class="network-empty">Media sharing is off.</span></div></div>
+            <div class="cache-buttons"><button class="secondary-btn" id="saveNetworkButton">Save network settings</button></div>
+          </section>
+          <section class="cache-settings browser-share-settings">
+            <div class="cache-heading"><div><h3>Browser access (TV, phone, tablet)</h3><p>Open your local library in a regular web browser on devices without StreamBox. The browser portal is for watching only.</p></div><label class="switch-label"><input id="browserShareEnabled" type="checkbox"><span class="switch"></span></label></div>
+            <div class="browser-share-address hidden" id="browserShareAddress">
+              <div class="browser-share-address-label">OPEN STREAMBOX ON YOUR OTHER DEVICE</div>
+              <a id="browserShareUrl" href="#" target="_blank" rel="noopener">streambox.local</a>
+              <div class="browser-share-fallback"><span>Alternative IP address</span><a id="browserShareIpUrl" href="#" target="_blank" rel="noopener">Not available</a></div>
+              <button class="secondary-btn" id="copyBrowserShareUrl">Copy address</button>
+            </div>
+            <p class="network-safety-note">Browser sharing is off by default. Use only on a trusted home network. Some smart-TV browsers do not support .local addresses; use the IP address instead. Do not configure port forwarding.</p>
+            <div class="cache-buttons"><button class="secondary-btn" id="saveBrowserShareButton">Save browser settings</button></div>
+          </section>
+        </section>
+
+        <section class="settings-section" data-settings-section="storage">
+          <div class="settings-section-heading"><h3>Storage & cache</h3><p>Control the temporary SSD cache used for images and video buffering.</p></div>
+          <section class="cache-settings">
+            <div class="cache-heading"><div><h3>Temporary cache</h3><p>Helps load images and video segments from slower hard drives.</p></div><label class="switch-label"><input id="cacheEnabled" type="checkbox"><span class="switch"></span></label></div>
+            <div class="cache-options"><label for="cacheMaxMb">Maximum size</label><div class="cache-size-field"><input id="cacheMaxMb" type="number" min="64" max="16384" step="64" value="512"><span>MB</span></div></div>
+            <div class="cache-usage"><span id="cacheUsage">0 MB used</span><span id="cacheLocation">User cache folder</span></div>
+            <div class="cache-buttons"><button class="secondary-btn" id="saveCacheButton">Save cache settings</button><button class="text-control" id="clearCacheButton">Clear now</button></div>
+            <p class="settings-note">The cache is cleared at startup. Its maximum size is enforced; least-recently-used data is removed first when space is needed.</p>
+          </section>
+        </section>
+
+        <section class="settings-section" data-settings-section="about">
+          <div class="settings-section-heading"><h3>About StreamBox</h3><p>Application information and local data.</p></div>
+          <div class="settings-version"><span>STREAMBOX VERSION</span><strong>x0.3.3</strong></div>
+          <p class="settings-note">StreamBox never modifies your original media files.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="player" class="player hidden" aria-label="Videospeler">
+    <video id="video" playsinline preload="metadata"></video>
+    <div class="player-vignette"></div>
+    <div class="video-hit" id="videoHit" aria-label="Klik om af te spelen of te pauzeren"></div>
+    <div class="player-toast" id="playerToast"></div>
+    <div class="player-chrome top-chrome">
+      <button class="player-back" id="closePlayer"><span>‹</span> <span>Terug</span></button>
+      <div class="now-playing"><strong id="playerTitle">Titel</strong><span id="playerSubTitle"></span></div>
+      <button class="round-control" id="playerFullscreenTop" title="Volledig scherm">⛶</button>
+    </div>
+    <div class="center-feedback" id="centerFeedback">Ⅱ</div>
+    <div class="player-chrome bottom-chrome">
+      <div class="timeline-wrap"><span id="currentTime">0:00</span><input id="seekBar" class="timeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Videopositie"><span id="durationTime">0:00</span></div>
+      <div class="control-row">
+        <div class="control-group">
+          <button class="round-control large" id="playPause" title="Afspelen of pauzeren">▶</button>
+          <button class="text-control" id="skipBack" title="10 seconden terug">↶ 10</button>
+          <button class="text-control" id="skipForward" title="10 seconden vooruit">10 ↷</button>
+          <div class="volume-control"><button class="round-control" id="muteButton" title="Geluid">◖))</button><input type="range" id="volumeBar" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+        </div>
+        <div class="control-group right-controls">
+          <label class="select-control" id="qualityWrap">Kwaliteit <select id="qualitySelect" aria-label="Videokwaliteit"></select></label>
+          <label class="select-control" id="subtitleWrap">Ondertiteling <select id="subtitleSelect" aria-label="Ondertiteling"><option value="-1">Uit</option></select></label>
+          <button class="round-control" id="subtitleFileButton" title="Ondertitelingbestand laden">CC＋</button><input id="subtitleFile" type="file" accept=".srt,.vtt" hidden>
+          <label class="select-control hidden" id="audioWrap">Audio <select id="audioSelect" aria-label="Audiotrack"></select></label>
+          <button class="text-control next-control" id="nextEpisode" title="Volgende aflevering">Volgende ›</button>
+          <button class="round-control fullscreen-button" id="playerFullscreen" title="Volledig scherm">⛶</button>
+        </div>
+      </div>
+    </div>
+    <div id="playerLoading" class="player-loading"><div class="loading-ring"></div><span>Even laden…</span></div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

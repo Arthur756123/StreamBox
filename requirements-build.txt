@@ -1,0 +1,2 @@
+# Dependencies required only for automated tests and Windows EXE packaging.
+Pillow>=11.3,<13

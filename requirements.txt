@@ -1,0 +1,2 @@
+pywebview==6.2.1
+zeroconf==0.151.5

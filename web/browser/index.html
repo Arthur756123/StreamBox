@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a10">
+  <meta name="description" content="StreamBox local media library">
+  <title>StreamBox</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/streambox-mark.svg">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" id="brandHome" aria-label="StreamBox home">
+      <span class="brand-mark">S</span><span>STREAM<span class="brand-light">BOX</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Library">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="movies">Movies</button>
+      <button class="nav-link" data-view="series">Series</button>
+      <button class="nav-link" data-view="other-media">Other media</button>
+      <button class="nav-link" data-view="favorites">My list</button>
+    </nav>
+    <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search media…" autocomplete="off"></label>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">STREAMBOX · BROWSER EDITION</p>
+        <h1 id="heroTitle">Your library.<br>Available everywhere.</h1>
+        <p id="heroDescription">Choose something to watch on this device.</p>
+        <button id="heroPlay" class="primary-button" disabled>▶ <span>Play</span></button>
+      </div>
+    </section>
+    <section class="library-section">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="sectionEyebrow">YOUR COLLECTION</p><h2 id="sectionTitle">All media</h2></div>
+        <span id="mediaCount" class="count-label"></span>
+      </div>
+      <div id="breadcrumbs" class="breadcrumbs hidden"></div>
+      <div id="status" class="status-card">Loading library…</div>
+      <div id="mediaGrid" class="media-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><span>STREAMBOX</span><span>Browser edition · Playback and progress</span></footer>
+
+  <div id="playerOverlay" class="player-overlay hidden" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="player-stage" id="playerStage">
+      <video id="video" playsinline webkit-playsinline preload="metadata"></video>
+      <button id="backLibrary" class="back-library" type="button" aria-label="Back to library" title="Back to library">← <span>Library</span></button>
+      <button id="closePlayer" class="close-player" aria-label="Close player" title="Close">×</button>
+      <div class="player-heading player-controls">
+        <div><p class="eyebrow">NOW PLAYING</p><h2 id="playerTitle"></h2><p id="playerSubtitle" class="player-subtitle"></p></div>
+        <label class="quality-picker">Quality<select id="qualitySelect"></select></label>
+      </div>
+      <div class="player-center player-controls"><button id="centerPlay" aria-label="Play or pause">Ⅱ</button></div>
+      <div class="player-bottom player-controls">
+        <div class="timeline-row"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="Playback position"><span id="durationTime">0:00</span></div>
+        <div class="control-row">
+          <div class="control-group">
+            <button id="playPause" class="control-button" aria-label="Play or pause">Ⅱ</button>
+            <button id="skipBack" class="control-button" aria-label="Back 10 seconds">↶ 10</button>
+            <button id="skipForward" class="control-button" aria-label="Forward 10 seconds">10 ↷</button>
+            <label class="volume-control" aria-label="Volume">◖)) <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="1"></label>
+          </div>
+          <div class="control-group">
+            <label class="sub-control">Subtitles<select id="subtitleSelect"><option value="-1">Off</option></select></label>
+            <label class="subtitle-file-control" for="subtitleFile"><span>CC＋</span><input id="subtitleFile" type="file" accept=".srt,.vtt" aria-label="Choose subtitle file"></label>
+            <label class="audio-control hidden" id="audioWrap">Audio<select id="audioSelect" aria-label="Audio track"></select></label>
+            <button id="nextEpisode" class="control-button hidden">Next episode ›</button>
+            <button id="fullscreenButton" class="control-button" aria-label="Fullscreen">⛶</button>
+          </div>
+        </div>
+      </div>
+      <div id="playerLoading" class="player-loading hidden"><div class="loading-ring"></div><span>Loading…</span></div>
+      <div id="playerHint" class="player-hint"></div>
+    </div>
+  </div>
+  <script src="/i18n.js"></script>
+  <script src="/portal.js"></script>
+</body>
+</html>
