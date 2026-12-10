@@ -1,6 +1,12 @@
 # StreamBox
 StreamBox is a local Windows media library with a WebView2 UI, HTML5 video player, and optional local browser portal for TVs, phones, and tablets. Supports movies, series, and other media, watch progress, subtitles, and LAN/mDNS streaming without transcoding.
 
+# Side note
+StreamBox was developed entirely with the assistance of AI. Every part of the project including the Python backend, the WebView2 desktop interface, the local browser portal for TVs and mobile devices, the mDNS network discovery, the automated test suite, build scripts, and documentation was generated, refined, and structured through iterative AI-assisted development.
+Rather than being written manually line by line, the project came together by describing features, testing builds in practice, identifying edge cases, and iterating on fixes and improvements with AI. While the application and its test suite have been tested across builds, AI-generated code can still contain unexpected edge cases, quirks, or rough edges especially across different smart TV browsers, network configurations, and media codecs.
+Features have been tested in practice, and feedback or issue reports are always welcome.
+
+
 # StreamBox x0.3.3
 
 StreamBox is a local media library for Windows with a WebView2 interface, HTML5 video player, and an optional browser portal for TVs, phones, and tablets.
@@ -39,6 +45,14 @@ Recommended folder version:
 Optional: `build_single_exe.bat` builds a single file `dist\StreamBox.exe`. A one-file build usually starts more slowly because embedded files are extracted to a temporary folder on every launch. The folder version is recommended.
 
 Both build scripts run the full pytest suite first and stop on a test failure. Logs are located in `build-exe.log` or `build-single-exe.log`.
+
+## Prebuilt ZIP Download (No EXE Building Required)
+
+Instead of building the EXE manually from source, you can also download a prebuilt ZIP package that already contains `StreamBox.exe` along with its required supporting folder (such as `_internal`).
+
+1. Download the ZIP archive and extract the entire folder to a location on your PC (for example, in `Downloads` or `Documents`).
+2. Keep `StreamBox.exe` inside its extracted folder so it can load all required files and dependencies.
+3. Run `StreamBox.exe` directly without needing Python or the build scripts.
 
 ## Browser sharing
 
